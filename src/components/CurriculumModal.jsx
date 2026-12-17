@@ -60,6 +60,8 @@ function CurriculumModal({ isOpen, onClose }) {
 
   return (
     <div
+      // Evita que Lenis intercepte el scroll dentro del modal o sobre el overlay.
+      data-lenis-prevent
       // Overlay fijo de pantalla completa por encima del contenido principal.
       className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-6 md:p-8 bg-black/70 animate-fadeIn"
       // Clic en overlay para cerrar modal.

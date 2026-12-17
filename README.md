@@ -24,6 +24,42 @@ The React Compiler is not enabled on this template because of its impact on dev 
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
 
+# Cambios realizados el 17 de diciembre de 2026
+
+Resumen de lo implementado y corregido hoy:
+
+- Smooth scroll con inercia (Lenis)
+  - Se instaló la dependencia `lenis` (`1.3.31`) con `pnpm` e importaron sus estilos base (`lenis/dist/lenis.css`) en `src/main.jsx`.
+  - Se creó `src/components/SmoothScroll.jsx` montado dentro de `<BrowserRouter>` en `src/App.jsx` con `lerp: 0.08`, `wheelMultiplier: 0.9`, `smoothWheel: true`, soporte para `prefers-reduced-motion` y reset automático del scroll al cambiar de ruta.
+  - Se separó la referencia compartida en `src/utils/lenis.js` (`getLenis` / `setLenis`) para cumplir con `react-refresh/only-export-components` (ESLint / Vite HMR).
+  - Se eliminó `scroll-behavior: smooth` de `body` en `src/index.css` para evitar conflictos con Lenis.
+  - Se agregó `data-lenis-prevent` en `src/components/CurriculumModal.jsx` para permitir el scroll interno del modal sin interferencia.
+
+- Ventana interactiva de carga y estado "Proyecto no encontrado"
+  - Se creó `src/components/plantilla/ProjectLoadingSkeleton.jsx` siguiendo el sistema visual del portafolio (banner de estado animado con `CodeIcon`, mensajes rotativos, barra de progreso indeterminada en `src/index.css` y skeleton del layout de `PlantillaGeneral`).
+  - Se creó `src/components/plantilla/ProjectNotFoundCard.jsx` como ventana rectangular dinámica (error 404 contextual con nombre/categoría, botón "Volver a proyectos", botón "Reintentar" y acceso al inicio).
+  - Se integraron ambos componentes en `src/components/plantilla/PlantillaGeneral.jsx`.
+
+- Rediseño de la página 404
+  - Se actualizó `src/components/Error404Components.jsx` con la misma ventana rectangular dinámica y consistente con el diseño del portafolio, mostrando la ruta fallida (`useLocation`), navegación SPA con `<Link>` / `<ButtonComponents>`, botón "Página anterior" y accesos rápidos a las secciones principales.
+
+- Corrección del botón "Volver arriba" (`ButtonArrowUpComponents`)
+  - Se integró con `getLenis()` y `lenis.scrollTo(0, { duration: 0.85, force: true })` (sincronizando `targetScroll`/`animatedScroll` si hubo scroll nativo).
+  - Se dejó fija el área clickeable `<button>` (`z-[90]`) y se movió el efecto hover `lg:group-hover:-translate-y-2` a un `<span>` interno para que responda siempre al primer clic.
+
+- Archivos creados / modificados hoy
+  - `package.json`, `pnpm-lock.yaml` — instalación de `lenis`
+  - `src/main.jsx`, `src/App.jsx`, `src/index.css` — integración global de Lenis y animación `project-loading-bar`
+  - `src/components/SmoothScroll.jsx` — componente global de smooth scroll (NUEVO)
+  - `src/utils/lenis.js` — store ligero para acceder a la instancia activa de Lenis (NUEVO)
+  - `src/components/CurriculumModal.jsx` — `data-lenis-prevent` en el overlay del modal
+  - `src/components/plantilla/ProjectLoadingSkeleton.jsx` — pantalla de carga interactiva (NUEVO)
+  - `src/components/plantilla/ProjectNotFoundCard.jsx` — ventana rectangular de proyecto no encontrado (NUEVO)
+  - `src/components/plantilla/PlantillaGeneral.jsx` — integración de skeleton, card 404 y reintento
+  - `src/components/Error404Components.jsx` — rediseño de página 404 consistente con el proyecto
+  - `src/components/buttons/ButtonArrowUpComponents.jsx` — fix de respuesta al primer clic con Lenis
+  - `README.md` — documentación de cambios del día
+
 # Cambios realizados el 11 de abril de 2026 (Fase 1 - Comentarios explicativos)
 
 Resumen de lo implementado hoy:

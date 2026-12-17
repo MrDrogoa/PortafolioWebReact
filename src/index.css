@@ -109,3 +109,17 @@ body {
 .font-secondary {
   font-family: "DM Sans", sans-serif;
 }
+
+/* barra de carga indeterminada para skeleton de proyectos */
+@keyframes project-loading-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.animate-project-loading-bar {
+  animation: project-loading-bar 1.4s ease-in-out infinite;
+}

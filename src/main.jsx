@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
 // Importar Splide y sus estilos globalmente
 import "@splidejs/splide/css";
+import "lenis/dist/lenis.css";
 // También puedes importar temas adicionales si quieres:
 // import "@splidejs/splide/css/skyblue";
 // import "@splidejs/splide/css/sea-green";

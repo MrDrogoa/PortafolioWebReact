@@ -17,6 +17,8 @@ import ArrowCurveFinalLight from "@/assets/img/arrow/arrow-curve-final-light.svg
 
 import ButtonComponents from "@/components/buttons/ButtonComponents";
 import ButtonArrowReturnComponents from "@/components/buttons/ButtonArrowReturnComponents";
+import ProjectLoadingSkeleton from "@/components/plantilla/ProjectLoadingSkeleton";
+import ProjectNotFoundCard from "@/components/plantilla/ProjectNotFoundCard";
 import {
   CodeIcon,
   FigmaIcon,
@@ -88,6 +90,7 @@ function PlantillaGeneral() {
   const { id, categoria, slug } = useParams(); // Obtener parámetros desde la URL
   const [project, setProject] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
     const loadProject = async () => {
@@ -113,31 +116,20 @@ function PlantillaGeneral() {
     if (id || (categoria && slug)) {
       loadProject();
     }
-  }, [id, categoria, slug]);
+  }, [id, categoria, slug, retryKey]);
 
   if (loading) {
-    return (
-      <section className="max-w-[1300px] m-auto py-8 md:py-12 lg:py-14">
-        <div className="flex justify-center items-center h-96">
-          <p className="theme-text text-xl">Cargando proyecto...</p>
-        </div>
-      </section>
-    );
+    return <ProjectLoadingSkeleton slug={slug} categoria={categoria} />;
   }
 
   if (!project) {
     return (
-      <section className="max-w-[1300px] m-auto py-8 md:py-12 lg:py-14">
-        <div className="flex justify-center items-center h-96 flex-col gap-4">
-          <p className="theme-text text-xl">Proyecto no encontrado</p>
-          <Link
-            to="/projects"
-            className="text-[#FFEA00] hover:text-[#FFEE39] underline"
-          >
-            Volver a proyectos
-          </Link>
-        </div>
-      </section>
+      <ProjectNotFoundCard
+        slug={slug}
+        categoria={categoria}
+        id={id}
+        onRetry={() => setRetryKey((prev) => prev + 1)}
+      />
     );
   }
 
